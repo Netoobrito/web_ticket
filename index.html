@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Sistema Atendimento - Simples</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Sistema de Atendimento</h1>
+
+  <div class="row">
+    <div>
+      <label>Nº guichês: <input id="numGuiches" type="number" value="2" min="1" max="10"></label>
+    </div>
+
+    <div class="buttons">
+      <button onclick="emitir('SP')">Emitir SP</button>
+      <button onclick="emitir('SE')">Emitir SE</button>
+      <button onclick="emitir('SG')">Emitir SG</button>
+    </div>
+
+    <div class="callbox">
+      <button onclick="chamarManual()">Chamar</button>
+      <select id="guicheSelect"></select>
+      <button onclick="encerrar()">Encerrar</button>
+    </div>
+  </div>
+
+  <h3>Painel (últimas 5)</h3>
+  <ul id="painel"></ul>
+
+  <h3>Filas</h3>
+  <div>SP: <span id="filaSP">—</span></div>
+  <div>SE: <span id="filaSE">—</span></div>
+  <div>SG: <span id="filaSG">—</span></div>
+
+  <h3>Histórico</h3>
+  <table id="tableHist">
+    <thead>
+      <tr>
+        <th>ID</th><th>Tipo</th><th>Emitida</th><th>Atendida</th><th>Guichê</th><th>Status</th><th>TM</th>
+      </tr>
+    </thead>
+    <tbody id="historico"></tbody>
+  </table>
+
+  <div class="footer">
+    <button onclick="baixarRelatorio()">Baixar relatório (JSON)</button>
+    <button onclick="resetarTudo()">Resetar tudo</button>
+    <div>Emitidas: <span id="totalEmitidas">0</span> • Atendidas: <span id="totalAtendidas">0</span> • Descartadas: <span id="totalDescartadas">0</span></div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
