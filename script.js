@@ -1,4 +1,3 @@
-// versão simples e direta
 var KEY = "sistema_simples_v1";
 var state = {
   day: dayKey(new Date()),
@@ -26,7 +25,7 @@ function load(){
   var raw = localStorage.getItem(KEY);
   if(!raw) return;
   try { var s = JSON.parse(raw); 
-    // if different day, reset counters & queues but keep history
+    
     var today = dayKey(new Date());
     if(s.day === today){ state = s; } else {
       state.hist = s.hist || [];
@@ -50,9 +49,9 @@ function fillGuiches(){
   }
 }
 
-// emitir
+
 function emitir(tipo){
-  // if day changed
+  
   var today = dayKey(new Date());
   if(today !== state.day){
     state.day = today;
@@ -67,7 +66,7 @@ function emitir(tipo){
   save(); renderAll();
 }
 
-// chamada manual
+
 function chamarManual(){
   var g = Number(document.getElementById("guicheSelect").value);
   if(!g || isNaN(g)){ alert("Escolha guichê"); return; }
@@ -92,8 +91,8 @@ function escolher(){
 }
 
 function sampleTM(tipo){
-  if(tipo==="SP") return Math.round((Math.random()*10+10)*100)/100; //10..20
-  if(tipo==="SG") return Math.round((Math.random()*6+2)*100)/100; //2..8
+  if(tipo==="SP") return Math.round((Math.random()*10+10)*100)/100; 
+  if(tipo==="SG") return Math.round((Math.random()*6+2)*100)/100; 
   if(tipo==="SE") return (Math.random()<0.95)?1:5;
   return 1;
 }
@@ -114,7 +113,7 @@ function chamar(guiche){
   save(); renderAll();
 }
 
-// encerrar
+
 function encerrar(){
   if(!confirm("Encerrar expediente? Filas serão descartadas.")) return;
   var rest = state.filas.SP.concat(state.filas.SE).concat(state.filas.SG);
@@ -125,7 +124,7 @@ function encerrar(){
   save(); renderAll();
 }
 
-// relatorio
+
 function gerarRelatorio(){
   var issued = state.counters.SP + state.counters.SE + state.counters.SG;
   var att = state.hist.filter(function(h){return h.status==="attended";});
@@ -141,22 +140,22 @@ function baixarRelatorio(){
   URL.revokeObjectURL(u);
 }
 
-// reset
+
 function resetarTudo(){ if(!confirm("Resetar tudo?")) return; state = { day:dayKey(new Date()), counters:{SP:0,SE:0,SG:0}, filas:{SP:[],SE:[],SG:[]}, hist:[], panel:[], lastType:null }; save(); renderAll(); }
 
-// render
+
 function renderAll(){
-  // painel
+  
   var p = document.getElementById("painel");
   p.innerHTML = "";
   state.panel.forEach(function(x){ var li=document.createElement("li"); li.textContent = x.id + " ("+x.tipo+") - " + (x.guiche===null? "—": x.guiche); p.appendChild(li); });
 
-  // filas
+  
   document.getElementById("filaSP").textContent = state.filas.SP.map(f=>f.id).join(", ") || "—";
   document.getElementById("filaSE").textContent = state.filas.SE.map(f=>f.id).join(", ") || "—";
   document.getElementById("filaSG").textContent = state.filas.SG.map(f=>f.id).join(", ") || "—";
 
-  // historico
+  
   var tb = document.getElementById("historico");
   tb.innerHTML = "";
   state.hist.slice(0,50).forEach(function(h){
@@ -168,11 +167,11 @@ function renderAll(){
     tb.appendChild(tr);
   });
 
-  // totals
+  
   var tot = state.counters.SP + state.counters.SE + state.counters.SG;
   document.getElementById("totalEmitidas").textContent = tot;
   document.getElementById("totalAtendidas").textContent = state.hist.filter(h=>h.status==="attended").length;
   document.getElementById("totalDescartadas").textContent = state.hist.filter(h=>h.status==="discarded").length;
 }
 
-// fim
+
